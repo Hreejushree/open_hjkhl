@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8, #ffe0f0, #ffd6e8);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        p {
+            color: #6c757d;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b9d, #d63384);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.3);
+        }
+
+        .btn:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .question-container {
+            margin: 30px 0;
+        }
+
+        .question {
+            font-size: 1.3em;
+            color: #495057;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .answers {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .answer {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid transparent;
+            padding: 15px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            text-align: left;
+        }
+
+        .answer:hover {
+            background: rgba(255, 182, 193, 0.2);
+            border-color: #ff6b9d;
+        }
+
+        .answer.selected {
+            background: rgba(255, 182, 193, 0.3);
+            border-color: #d63384;
+        }
+
+        .answer.correct {
+            background: rgba(144, 238, 144, 0.3);
+            border-color: #28a745;
+        }
+
+        .answer.incorrect {
+            background: rgba(255, 182, 193, 0.4);
+            border-color: #dc3545;
+        }
+
+        .progress {
+            background: rgba(255, 255, 255, 0.5);
+            height: 6px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, #ff6b9d, #d63384);
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .message {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        .error-message {
+            background: rgba(255, 182, 193, 0.2);
+            color: #d63384;
+        }
+
+        .success-message {
+            background: rgba(144, 238, 144, 0.2);
+            color: #28a745;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            font-size: 1.5em;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .letter {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #495057;
+        }
+
+        .letter p {
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            color: #d63384;
+        }
+
+        .proposal {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(214, 51, 132, 0.2);
+            text-align: center;
+        }
+
+        .proposal-question {
+            font-size: 1.3em;
+            color: #d63384;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .proposal-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            margin: 0 auto;
+            max-width: 300px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #dc3545, #e74c3c);
+            transition: all 0.2s ease;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .no-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .question {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <!-- Welcome Page -->
+        <div class="page active" id="welcome">
+            <div class="card">
+                <h1>Hi my love 💕</h1>
+                <p>I made this just for you.</p>
+                <p style="font-size: 0.9em; color: #999;">Answer a few questions about me to unlock your surprise.</p>
+                <button class="btn" onclick="startQuiz()">Start →</button>
+            </div>
+        </div>
+
+        <!-- Quiz Pages -->
+        <div class="page" id="quiz">
+            <div class="card">
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="question-container">
+                    <div class="question" id="questionText"></div>
+                    <div class="answers" id="answersContainer"></div>
+                    <div class="message" id="messageContainer" style="display: none;"></div>
+                </div>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Completion Page -->
+        <div class="page" id="completion">
+            <div class="card">
+                <h2>Of course you know me this well.</h2>
+                <p>That's why I love you.</p>
+                <div class="heart">💖</div>
+                <button class="btn" onclick="showLetter()">Open Your Letter 💌</button>
+            </div>
+        </div>
+
+        <!-- Love Letter Page -->
+        <div class="page" id="letter">
+            <div class="card">
+                <div class="letter">
+                    <p><strong>My love,</strong></p>
+                    <p>I made this because words alone never feel like enough.
+                        I know youre upset with me because of my actions. Though not intentional, i understand that they hurt you. and im trying 
+                        my best to be a better person just so i can be worthy of your love. i know this was supposed to be my surprise for you for 
+                        the "festival" but seeing the situation right now, i think now would be the best time to give this surprise to you. 
+                        i know its not something big and extra but this is all a broke bihh in love can do so i hope you like it as much as i thought you will while 
+                        making this. 
+        
+                    </p>
+                    <p>You see me in ways no one else ever has. You understand the quiet parts of me, the soft parts, the messy parts. when 
+                        i feel low and feel like everything is going downhill, i remember you and think theres actually someone who really cares for me and loves 
+                        me without any conditions. you make me feel like im worthy of love and i actually do belong somewhere. and even though 
+                        not everyday is sunshine and rainbows, i feel like youll understand me and we will get through
+                         every misunderstanding together because at the end of the day, its not "you vs me" but its rather
+                          "me AND you against everyone else" .</p>
+
+                    <p> im sorry for all the times my actions may have hurt you but i hope you know
+                         , amongst all the mess, youre the one i would run to no matter what . i promise to never hurt you ever again
+                          and even if it does happen unfortunately, ill try my best to fix it , for me, for you, for US.
+                          Loving you feels safe. It feels like home.</p>
+                    <p>Thank you for knowing me, choosing me, and loving me the way you do.
+                        and lastly ( i dont think i even need to say it but), I LOVE YOU SO FREAKING MUCH NISHANT. 
+                    </p>
+                    <div class="signature">🤍</div>
+                </div>
+                
+                <div class="proposal">
+                    <div class="proposal-question">Will you be my valentine and be mine for as long as we live, Nishant? 💕</div>
+                    <div class="proposal-buttons">
+                        <button class="btn yes-btn" id="yesBtn" onclick="sayYes()">Yes! 💖</button>
+                        <button class="btn no-btn" id="noBtn" onclick="moveNoButton()">No</button>
+                    </div>
+                    <div id="yesMessage" style="display: none; margin-top: 30px; font-size: 1.4em; color: #d63384; font-weight: bold; text-align: center;">YAYYYY I LOVE YOU SOOOOOOOO MUCHH MWAHHHH 💕💖💗🥰😘💋</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Questions - Easy to edit
+        const questions = [
+            {
+                question: "What is my favorite color?",
+                answers: [
+                    "blue",
+                    "green", 
+                    "pink",
+                    "red"
+                ],
+                correct: 1
+            },
+            {
+                question: "What makes me feel most happpy?",
+                answers: [
+                    "sleeping",
+                    "Listening to music",
+                    "Your presence",
+                    "eating"
+                ],
+                correct: 2
+            },
+            {
+                question: "What do I value more than words?",
+                answers: [
+                    "Gifts",
+                    "Promises", 
+                    "Actions of love",
+                    "Attention"
+                ],
+                correct: 2
+            },
+            {
+                question: "What's my biggest love language?",
+                answers: [
+                    "Physical touch",
+                    "Quality time",
+                    "Words of affirmation",
+                    "Acts of service"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswer = -1;
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function startQuiz() {
+            showPage('quiz');
+            loadQuestion();
+            createFloatingHearts();
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+            
+            const answersContainer = document.getElementById('answersContainer');
+            answersContainer.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'answer';
+                answerDiv.textContent = answer;
+                answerDiv.onclick = () => selectAnswer(index);
+                answersContainer.appendChild(answerDiv);
+            });
+
+            // Update progress
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // Reset state
+            selectedAnswer = -1;
+            document.getElementById('nextBtn').disabled = true;
+            document.getElementById('messageContainer').style.display = 'none';
+        }
+
+        function selectAnswer(index) {
+            selectedAnswer = index;
+            
+            // Clear previous selections
+            document.querySelectorAll('.answer').forEach(answer => {
+                answer.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Mark selected answer
+            document.querySelectorAll('.answer')[index].classList.add('selected');
+            
+            const question = questions[currentQuestion];
+            const messageContainer = document.getElementById('messageContainer');
+            
+            if (index === question.correct) {
+                // Correct answer
+                document.querySelectorAll('.answer')[index].classList.add('correct');
+                messageContainer.innerHTML = '<div class="success-message">Perfect! 💕</div>';
+                messageContainer.style.display = 'block';
+                document.getElementById('nextBtn').disabled = false;
+                
+                // Add heart animation
+                createHeartBurst();
+                
+                // Auto advance after delay
+                setTimeout(() => {
+                    nextQuestion();
+                }, 1500);
+                
+            } else {
+                // Incorrect answer
+                document.querySelectorAll('.answer')[index].classList.add('incorrect');
+                messageContainer.innerHTML = '<div class="error-message">Not quite… but you know me better than that 💗</div>';
+                messageContainer.style.display = 'block';
+                
+                // Reset after delay
+                setTimeout(() => {
+                    document.querySelectorAll('.answer').forEach(answer => {
+                        answer.classList.remove('selected', 'incorrect');
+                    });
+                    messageContainer.style.display = 'none';
+                    selectedAnswer = -1;
+                }, 2000);
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showCompletion();
+            }
+        }
+
+        function showCompletion() {
+            document.getElementById('progressBar').style.width = '100%';
+            setTimeout(() => {
+                showPage('completion');
+            }, 500);
+        }
+
+        function showLetter() {
+            showPage('letter');
+        }
+
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('floatingHearts');
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 3000);
+        }
+
+        function createHeartBurst() {
+            const burst = document.createElement('div');
+            burst.innerHTML = '💖💕💗';
+            burst.style.position = 'fixed';
+            burst.style.top = '50%';
+            burst.style.left = '50%';
+            burst.style.transform = 'translate(-50%, -50%)';
+            burst.style.fontSize = '2em';
+            burst.style.zIndex = '1000';
+            burst.style.animation = 'heartbeat 0.6s ease';
+            
+            document.body.appendChild(burst);
+            
+            setTimeout(() => {
+                burst.remove();
+            }, 600);
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Make yes button bigger
+            const currentSize = parseFloat(yesBtn.style.fontSize) || 1.1;
+            yesBtn.style.fontSize = (currentSize + 0.1) + 'em';
+            yesBtn.style.padding = (15 + (currentSize - 1.1) * 10) + 'px ' + (30 + (currentSize - 1.1) * 15) + 'px';
+            
+            // Move no button to random position
+            const maxX = window.innerWidth - 100;
+            const maxY = window.innerHeight - 50;
+            noBtn.style.left = Math.random() * maxX + 'px';
+            noBtn.style.top = Math.random() * maxY + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('yesMessage').style.display = 'block';
+            document.getElementById('noBtn').style.display = 'none';
+            createHeartBurst();
+        }
+    </script>
+</body>
+</html>
